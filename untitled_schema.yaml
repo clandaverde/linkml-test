@@ -1,0 +1,78 @@
+id: https://example.org/untitled_schema
+name: ensembl-schema
+prefixes:
+  linkml: https://w3id.org/linkml/
+default_prefix: untitled_schema
+imports:
+  - linkml:types
+  - https://w3id.org/biolink/biolink-model.yaml
+enums:
+  StrandEnum:
+    description: forward/reverse strand
+    permissible_values:
+      +: null
+      '-': null
+      .: null
+classes:
+  Gene:
+    description: a gene
+    is_a: gene
+    attributes:
+      geneStableID:
+        range: string
+        identifier: true
+      organismID: {}
+      stableName:
+        range: string
+  GeneVersion:
+    description: 'a gene version '
+    attributes:
+      geneVersionID:
+        identifier: true
+      version:
+        range: integer
+      start:
+        range: integer
+      stop:
+        range: integer
+      strand:
+        description: forward (+) or reverse (-)
+        range: StrandEnum
+      gene:
+        description: Ref to a Gene
+        range: Gene
+        required: true
+      sequence:
+        description: Ref to a Sequence
+        range: Sequence
+        required: true
+  Sequence:
+    description: a genetic sequence
+    attributes:
+      sequenceID:
+        range: integer
+        identifier: true
+      checkSum:
+        description: >-
+          Checksum is the md5 hash of the biological sequence, represents a truly unique ID for the sequence. This is as
+          used by ensembl: https://beta.ensembl.org/help/articles/using-graph-ql
+
+          https://github.com/samtools/hts-specs/blob/fde0b700d7d1aeb4d40cc27c820965a6f365f650/refget.md
+        range: string
+      code:
+        range: string
+      url:
+        range: string
+      assembly:
+        description: Ref to a Assembly
+        range: Assembly
+        multivalued: true
+  Assembly:
+    attributes:
+      assemblyID:
+        range: integer
+        required: true
+      sequence:
+        description: Ref to a Sequence
+        range: Sequence
+        required: true
