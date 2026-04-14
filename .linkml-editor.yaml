@@ -4,30 +4,33 @@ schemas:
     layout:
       nodes:
         Gene:
-          x: 591.807987127282
-          'y': -191.80620233236664
+          x: 332
+          'y': 182
         GeneVersion:
-          x: 304
-          'y': 42
+          x: 12
+          'y': 426
         Sequence:
-          x: 624
-          'y': 292
+          x: 332
+          'y': 462
         Assembly:
-          x: 304
-          'y': 312
+          x: 652
+          'y': 332
+        Genome:
+          x: 301.374011299435
+          'y': -31.5954802259887
+        Organism:
+          x: 652
+          'y': 12
+        SequenceAlias:
+          x: 652
+          'y': 492
         StrandEnum:
-          x: 748.6296920737493
-          'y': 73.76247801245637
-        importGroup__https://w3id.org/biolink/biolink-model.yaml:
-          x: -4.006131836157124
-          'y': -7.207358203388566
-        ghost__gene:
-          x: 16
-          'y': 52
+          x: 332
+          'y': 342
       viewport:
-        x: 50.55192062996673
-        'y': 169.34170816851145
-        zoom: 0.7137005959546084
+        x: 63.86756555812519
+        'y': 76.28195504016117
+        zoom: 0.811504166821803
   https://w3id.org/biolink/biolink-model.yaml:
     layout:
       nodes:

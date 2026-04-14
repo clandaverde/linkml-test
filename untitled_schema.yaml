@@ -16,18 +16,25 @@ enums:
 classes:
   Gene:
     description: a gene
-    is_a: gene
     attributes:
       geneStableID:
         range: string
         identifier: true
-      organismID: {}
       stableName:
         range: string
+      geneVersions:
+        range: GeneVersion
+        required: true
+        multivalued: true
+      synonyms:
+        range: string
+        multivalued: true
+        inlined: true
   GeneVersion:
     description: 'a gene version '
     attributes:
       geneVersionID:
+        range: string
         identifier: true
       version:
         range: integer
@@ -50,7 +57,8 @@ classes:
     description: a genetic sequence
     attributes:
       sequenceID:
-        range: integer
+        range: string
+        required: true
         identifier: true
       checkSum:
         description: >-
@@ -67,12 +75,48 @@ classes:
         description: Ref to a Assembly
         range: Assembly
         multivalued: true
+      aliases:
+        range: SequenceAlias
+        multivalued: true
   Assembly:
     attributes:
       assemblyID:
-        range: integer
+        range: string
         required: true
-      sequence:
+      sequences:
         description: Ref to a Sequence
         range: Sequence
         required: true
+        multivalued: true
+  Genome:
+    is_a: Assembly
+    attributes:
+      genomeID:
+        range: string
+        required: true
+        identifier: true
+      name: {}
+      type: {}
+      url: {}
+      organism:
+        range: Organism
+        required: true
+  Organism:
+    attributes:
+      organismID:
+        range: string
+        required: true
+        identifier: true
+      name: {}
+      ensemblCode: {}
+      genome:
+        range: Genome
+        multivalued: true
+  SequenceAlias:
+    attributes:
+      name:
+        range: string
+      url:
+        range: string
+      type:
+        range: string
